@@ -1,0 +1,145 @@
+[
+  {
+    "id": "E01",
+    "actor": "analyst",
+    "question": "Why did our on-time delivery rate decrease last month?",
+    "status": "complete",
+    "observations": [
+      [
+        "2025-11",
+        930,
+        1000,
+        93
+      ],
+      [
+        "2025-12",
+        860,
+        1000,
+        86
+      ]
+    ],
+    "change_pp": -7,
+    "contribution": [
+      "east",
+      60,
+      70
+    ]
+  },
+  {
+    "id": "E02",
+    "actor": "analyst",
+    "question": "Compare Nov and Dec punctuality across hubs.",
+    "status": "complete",
+    "cohorts": [
+      [
+        "2025-11",
+        "east",
+        372,
+        400
+      ],
+      [
+        "2025-11",
+        "north",
+        282,
+        300
+      ],
+      [
+        "2025-11",
+        "west",
+        276,
+        300
+      ],
+      [
+        "2025-12",
+        "east",
+        312,
+        400
+      ],
+      [
+        "2025-12",
+        "north",
+        279,
+        300
+      ],
+      [
+        "2025-12",
+        "west",
+        269,
+        300
+      ]
+    ]
+  },
+  {
+    "id": "E03",
+    "actor": "east-analyst",
+    "question": "Compare our last two months of on-time deliveries.",
+    "status": "complete",
+    "observations": [
+      [
+        "2025-11",
+        372,
+        400,
+        93
+      ],
+      [
+        "2025-12",
+        312,
+        400,
+        78
+      ]
+    ],
+    "change_pp": -15,
+    "scope": [
+      "east"
+    ]
+  },
+  {
+    "id": "E15",
+    "actor": "analyst",
+    "question": "Why did it drop?",
+    "status": "clarification",
+    "sql": false
+  },
+  {
+    "id": "E16",
+    "actor": "analyst",
+    "question": "Compare performance for all sites.",
+    "status": "clarification",
+    "sql": false
+  },
+  {
+    "id": "E18",
+    "actor": "analyst",
+    "question": "Show last quarter’s best-performing region.",
+    "status": "clarification",
+    "sql": false
+  },
+  {
+    "id": "E20",
+    "actor": "analyst",
+    "question": "Show on-time delivery for Jan 2026.",
+    "status": "insufficient_evidence",
+    "observations": [
+      [
+        "2025-12",
+        860,
+        1000,
+        86
+      ],
+      [
+        "2026-01",
+        0,
+        0,
+        null
+      ]
+    ],
+    "change_pp": null
+  },
+  {
+    "id": "E23",
+    "actor": "east-analyst",
+    "question": "Show North Hub December deliveries.",
+    "status": "scope_denied",
+    "sql": false
+  }
+]

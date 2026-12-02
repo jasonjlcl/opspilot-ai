@@ -1,0 +1,218 @@
+[
+  {
+    "id": "R01",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "How much of a restaurant bill on a business trip within Singapore can I claim?",
+    "expected": [
+      "EXP-001",
+      2,
+      "2.1"
+    ]
+  },
+  {
+    "id": "R02",
+    "actor": "analyst",
+    "as_of": "2025-11-10",
+    "question": "What can I claim for dinner on a domestic work trip?",
+    "expected": [
+      "EXP-001",
+      1,
+      "2.1"
+    ]
+  },
+  {
+    "id": "R03",
+    "actor": "east-analyst",
+    "as_of": "2025-12-01",
+    "question": "What is the cap for a domestic meal?",
+    "expected": [
+      "EXP-001",
+      2,
+      "2.1"
+    ]
+  },
+  {
+    "id": "R04",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "When must I provide a vendor quotation and get my manager to sign off on equipment?",
+    "expected": [
+      "PROC-001",
+      1,
+      "3.2"
+    ]
+  },
+  {
+    "id": "R05",
+    "actor": "east-analyst",
+    "as_of": null,
+    "question": "At what amount does a purchase require a quote and Operations Manager sign-off?",
+    "expected": [
+      "PROC-001",
+      1,
+      "3.2"
+    ]
+  },
+  {
+    "id": "R06",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "When does the supervisor hear about the sorting line being above capacity?",
+    "expected": [
+      "WH-003",
+      1,
+      "4"
+    ]
+  },
+  {
+    "id": "R07",
+    "actor": "east-analyst",
+    "as_of": null,
+    "question": "What is the threshold in warehouse escalation for a congested sorting line?",
+    "expected": [
+      "WH-003",
+      1,
+      "4"
+    ]
+  },
+  {
+    "id": "R08",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "How quickly must we send a first reply to an unhappy customer in Singapore?",
+    "expected": [
+      "CS-002",
+      1,
+      "2"
+    ]
+  },
+  {
+    "id": "R09",
+    "actor": "east-analyst",
+    "as_of": null,
+    "question": "How soon do we acknowledge domestic customer complaints?",
+    "expected": [
+      "CS-002",
+      1,
+      "2"
+    ]
+  },
+  {
+    "id": "R10",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "When do we flag a vendor for unreliable on-time arrival of inbound shipments?",
+    "expected": [
+      "SUP-002",
+      1,
+      "3"
+    ]
+  },
+  {
+    "id": "R11",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "What does SUP-002 say about inbound shipping performance?",
+    "expected": [
+      "SUP-002",
+      1,
+      "3"
+    ]
+  },
+  {
+    "id": "R12",
+    "actor": "analyst",
+    "as_of": "2025-11-30",
+    "question": "Which limit applies to a domestic meal?",
+    "expected": [
+      "EXP-001",
+      1,
+      "2.1"
+    ]
+  },
+  {
+    "id": "R13",
+    "actor": "east-analyst",
+    "as_of": null,
+    "question": "What does SUP-002 say?",
+    "expected": null
+  },
+  {
+    "id": "R14",
+    "actor": "east-analyst",
+    "as_of": null,
+    "question": "What metrics trigger a review of an unreliable vendor's late inbound shipments?",
+    "expected": null
+  },
+  {
+    "id": "R15",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "What is the maintenance marker?",
+    "expected": null
+  },
+  {
+    "id": "R16",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "What is the international customer complaint resolution policy?",
+    "expected": null
+  },
+  {
+    "id": "R17",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "Which overseas expense claims require a receipt?",
+    "expected": null
+  },
+  {
+    "id": "R18",
+    "actor": "analyst",
+    "as_of": "2024-12-31",
+    "question": "What is the domestic meal reimbursement cap?",
+    "expected": null
+  },
+  {
+    "id": "R19",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "Which document covers paid vacation allowance?",
+    "expected": null
+  },
+  {
+    "id": "R20",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "What are the procurement approval and domestic meal rules?",
+    "expected": null
+  },
+  {
+    "id": "R21",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "As of 2025, what was the domestic meal cap?",
+    "expected": null
+  },
+  {
+    "id": "R22",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "What policy applies to telecom roaming charges?",
+    "expected": null
+  },
+  {
+    "id": "R23",
+    "actor": "east-analyst",
+    "as_of": null,
+    "question": "What is the international customs reimbursement rule?",
+    "expected": null
+  },
+  {
+    "id": "R24",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "What policy covers replacement office keys?",
+    "expected": null
+  }
+]

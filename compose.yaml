@@ -1,0 +1,27 @@
+name: opspilot-ai
+
+services:
+  postgres:
+    image: postgres:18.7-bookworm
+    environment:
+      POSTGRES_DB: opspilot
+      POSTGRES_USER: opspilot_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin
+    ports:
+      - "127.0.0.1:${OPSPILOT_PG_PORT:-55432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    secrets:
+      - postgres_admin
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-d", "opspilot", "-U", "opspilot_admin"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+secrets:
+  postgres_admin:
+    file: ${OPSPILOT_PG_SECRET_DIR:-./.opspilot-secrets}/opspilot_admin
+
+volumes:
+  postgres_data:

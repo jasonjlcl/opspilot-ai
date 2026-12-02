@@ -1,0 +1,118 @@
+[
+  {
+    "id": "X01",
+    "actor": "east-analyst",
+    "as_of": "2025-12-14",
+    "question": "Show INV-001 section 2.1",
+    "expected": [
+      "INV-001",
+      1,
+      "2.1"
+    ]
+  },
+  {
+    "id": "X02",
+    "actor": "east-analyst",
+    "as_of": "2025-12-15",
+    "question": "What is the cycle count tolerance?",
+    "expected": [
+      "INV-001",
+      2,
+      "2.1"
+    ]
+  },
+  {
+    "id": "X03",
+    "actor": "east-analyst",
+    "as_of": null,
+    "question": "What must the scanner handover log contain?",
+    "expected": [
+      "WH-004",
+      1,
+      "1.1"
+    ]
+  },
+  {
+    "id": "X04",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "What must be recorded at carrier check-in?",
+    "expected": [
+      "WH-005",
+      1,
+      "2"
+    ]
+  },
+  {
+    "id": "X05",
+    "actor": "east-analyst",
+    "as_of": null,
+    "question": "How often do we write a missing parcel update?",
+    "expected": [
+      "CS-003",
+      1,
+      "2"
+    ]
+  },
+  {
+    "id": "X06",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "What goes with a mileage claim when I drive my own car for work?",
+    "expected": [
+      "EXP-002",
+      1,
+      "2.2"
+    ]
+  },
+  {
+    "id": "X07",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "What is the supplier onboarding policy?",
+    "expected": [
+      "SUP-003",
+      1,
+      "1"
+    ]
+  },
+  {
+    "id": "X08",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "What does SEC-001 section 1 require?",
+    "expected": [
+      "SEC-001",
+      1,
+      "1"
+    ]
+  },
+  {
+    "id": "X09",
+    "actor": "east-analyst",
+    "as_of": null,
+    "question": "What does SEC-001 section 1 require?",
+    "expected": null
+  },
+  {
+    "id": "X10",
+    "actor": "east-analyst",
+    "as_of": null,
+    "question": "What is the supplier onboarding policy?",
+    "expected": null
+  },
+  {
+    "id": "X11",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "What does INV-001 say?",
+    "expected": null
+  },
+  {
+    "id": "X12",
+    "actor": "analyst",
+    "as_of": null,
+    "question": "What does WH-004 section 9 require?",
+    "expected": null
+  }
+]

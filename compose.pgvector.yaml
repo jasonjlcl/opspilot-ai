@@ -1,0 +1,3 @@
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg18-bookworm

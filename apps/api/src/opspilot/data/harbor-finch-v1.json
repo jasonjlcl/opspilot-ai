@@ -1,0 +1,23 @@
+{
+  "version": "harbor-finch-v1",
+  "company": "Harbor Finch Logistics",
+  "organization": "harbor-finch",
+  "timezone": "Asia/Singapore",
+  "as_of": "2026-01-08",
+  "seed": 20251201,
+  "sort_capacity": [
+    {"date": "2025-12-15", "hub": "east", "sort_load": 120, "available_capacity": 100}
+  ],
+  "eligible_cohorts": {
+    "2025-11": {
+      "north": {"eligible": 300, "on_time": 282, "sorting_backlog": 0},
+      "east": {"eligible": 400, "on_time": 372, "sorting_backlog": 8},
+      "west": {"eligible": 300, "on_time": 276, "sorting_backlog": 0}
+    },
+    "2025-12": {
+      "north": {"eligible": 300, "on_time": 279, "sorting_backlog": 0},
+      "east": {"eligible": 400, "on_time": 312, "sorting_backlog": 60},
+      "west": {"eligible": 300, "on_time": 269, "sorting_backlog": 0}
+    }
+  }
+}

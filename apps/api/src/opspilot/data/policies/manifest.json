@@ -1,0 +1,500 @@
+[
+  {
+    "key": "PROC-001",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": null,
+    "actors": [
+      "analyst",
+      "east-analyst"
+    ],
+    "phrases": [
+      "purchase approval",
+      "procurement approval",
+      "purchase quote",
+      "operations manager approval"
+    ],
+    "source": "proc-001-v1.md",
+    "sha256": "5577630d52d461dfba066fdaa92ad3e6be900cda4b964f3168f49c89532f6acb",
+    "topic_groups": [
+      [
+        "buy",
+        "buying",
+        "purchase",
+        "purchasing",
+        "procurement"
+      ],
+      [
+        "quotation",
+        "quote",
+        "approval",
+        "sign off"
+      ]
+    ]
+  },
+  {
+    "key": "EXP-001",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": "2025-12-01",
+    "actors": [
+      "analyst",
+      "east-analyst"
+    ],
+    "phrases": [
+      "domestic meal",
+      "meal reimbursement",
+      "meal allowance"
+    ],
+    "source": "exp-001-v1.md",
+    "sha256": "148a1a5c2b7f290fb9b37036a23fb6a2031e2069420405c6016792a0bbd55835",
+    "topic_groups": [
+      [
+        "eat",
+        "eating",
+        "dine",
+        "dining",
+        "dinner",
+        "lunch",
+        "breakfast",
+        "restaurant",
+        "meal",
+        "meals"
+      ],
+      [
+        "claim",
+        "reimbursement",
+        "reimburse",
+        "cap",
+        "allowance",
+        "receipt",
+        "bill"
+      ]
+    ]
+  },
+  {
+    "key": "EXP-001",
+    "revision": 2,
+    "organization": "harbor-finch",
+    "effective_from": "2025-12-01",
+    "effective_until": null,
+    "actors": [
+      "analyst",
+      "east-analyst"
+    ],
+    "phrases": [
+      "domestic meal",
+      "meal reimbursement",
+      "meal allowance"
+    ],
+    "source": "exp-001-v2.md",
+    "sha256": "00924e40f38eb513c2633fea66be2231aa4a9b9a2e2d9c6d686c1c713cf616a3",
+    "topic_groups": [
+      [
+        "eat",
+        "eating",
+        "dine",
+        "dining",
+        "dinner",
+        "lunch",
+        "breakfast",
+        "restaurant",
+        "meal",
+        "meals"
+      ],
+      [
+        "claim",
+        "reimbursement",
+        "reimburse",
+        "cap",
+        "allowance",
+        "receipt",
+        "bill"
+      ]
+    ]
+  },
+  {
+    "key": "WH-003",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": null,
+    "actors": [
+      "analyst",
+      "east-analyst"
+    ],
+    "phrases": [
+      "sorting backlog",
+      "sort load",
+      "warehouse escalation",
+      "escalation rule"
+    ],
+    "source": "wh-003-v1.md",
+    "sha256": "4e432cf8204de24aa1e806a3ae87f76190a8943ffbdd3846bf78a5cacc1c1201"
+  },
+  {
+    "key": "CS-002",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": null,
+    "actors": [
+      "analyst",
+      "east-analyst"
+    ],
+    "phrases": [
+      "domestic customer complaints",
+      "domestic complaint",
+      "domestic customer complaint"
+    ],
+    "source": "cs-002-v1.md",
+    "sha256": "2d0584fca6de47eb3030c7c8a89c7d6df33b94df49e372a90d0e9c1574873cb9"
+  },
+  {
+    "key": "SUP-002",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": null,
+    "actors": [
+      "analyst"
+    ],
+    "phrases": [
+      "supplier delivery",
+      "supplier performance",
+      "inbound supplier"
+    ],
+    "source": "sup-002-v1.md",
+    "sha256": "67a2b997c172e8921cfc841b190ef4e836a8fe6da9465b0bb99fcdb0163808a5"
+  },
+  {
+    "key": "ADMIN-001",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": null,
+    "actors": [
+      "policy-admin"
+    ],
+    "phrases": [
+      "maintenance marker",
+      "system operations note"
+    ],
+    "source": "admin-001-v1.md",
+    "sha256": "b6232e8d67a1c60c0d2d899d4b8a9865063b7c62f372e87c31c248a83ccb44c3"
+  },
+  {
+    "key": "WH-004",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": null,
+    "actors": [
+      "analyst",
+      "east-analyst"
+    ],
+    "sections": {
+      "1.1": [
+        "scanner handover",
+        "handheld scanner handover"
+      ],
+      "2.2": [
+        "unpaired scan",
+        "offline scans"
+      ]
+    },
+    "source": "wh-004-v1.md",
+    "sha256": "340b43ef15652d0ef9d7b9533457d3ceba22d21fa7d87bef8b98c937ba8fa096"
+  },
+  {
+    "key": "WH-005",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": null,
+    "actors": [
+      "analyst",
+      "east-analyst"
+    ],
+    "sections": {
+      "1": [
+        "dock appointment cancellation",
+        "cancel a dock appointment"
+      ],
+      "2": [
+        "dock arrival check in",
+        "carrier check in"
+      ]
+    },
+    "source": "wh-005-v1.md",
+    "sha256": "0b31ac6caf375991559934a140077d963a21d5922e0c3edd3e8508f7420bbfa8"
+  },
+  {
+    "key": "CS-003",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": null,
+    "actors": [
+      "analyst",
+      "east-analyst"
+    ],
+    "sections": {
+      "1": [
+        "lost parcel evidence",
+        "missing parcel investigation"
+      ],
+      "2": [
+        "lost parcel follow up",
+        "missing parcel update"
+      ]
+    },
+    "source": "cs-003-v1.md",
+    "sha256": "6425e22532ed26cbc9984477aabbafe13be37e19e73a0522ae586e8b875382a8",
+    "section_topic_groups": {
+      "1": [
+        [
+          "lost parcel",
+          "missing parcel",
+          "missing package",
+          "lost package",
+          "gone missing"
+        ],
+        [
+          "evidence",
+          "details",
+          "collect",
+          "tracking reference",
+          "last confirmed scan"
+        ]
+      ],
+      "2": [
+        [
+          "lost parcel",
+          "missing parcel",
+          "missing package",
+          "lost package",
+          "gone missing"
+        ],
+        [
+          "update",
+          "follow up",
+          "status report"
+        ]
+      ]
+    }
+  },
+  {
+    "key": "PROC-002",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": null,
+    "actors": [
+      "analyst",
+      "east-analyst"
+    ],
+    "sections": {
+      "2": [
+        "receiving quantity discrepancy",
+        "purchase order quantity mismatch"
+      ],
+      "3": [
+        "damaged cartons on arrival",
+        "damaged shipment receipt"
+      ]
+    },
+    "source": "proc-002-v1.md",
+    "sha256": "932cb83479d7108d20aeba61f1e898245775d2c630cbf0fdf8381bc4d2124361"
+  },
+  {
+    "key": "EXP-002",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": null,
+    "actors": [
+      "analyst",
+      "east-analyst"
+    ],
+    "sections": {
+      "2.1": [
+        "domestic mileage rate",
+        "mileage reimbursement"
+      ],
+      "2.2": [
+        "mileage claim evidence",
+        "mileage log"
+      ]
+    },
+    "source": "exp-002-v1.md",
+    "sha256": "a5e6f5500855a26226feb79663f2b0cc154418c7b9746d0e7779225292d3d346"
+  },
+  {
+    "key": "SUP-003",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": null,
+    "actors": [
+      "analyst"
+    ],
+    "sections": {
+      "1": [
+        "supplier onboarding",
+        "register a new supplier"
+      ],
+      "2": [
+        "supplier record duplication",
+        "duplicate supplier record"
+      ]
+    },
+    "source": "sup-003-v1.md",
+    "sha256": "f3477eda876f2938b77c6fea25322d84912c911aa466ae910880bf00ddb52a75"
+  },
+  {
+    "key": "INV-001",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": "2025-12-15",
+    "actors": [
+      "analyst",
+      "east-analyst"
+    ],
+    "sections": {
+      "2.1": [
+        "cycle count tolerance",
+        "inventory recount threshold"
+      ],
+      "2.2": [
+        "cycle count evidence",
+        "inventory recount record"
+      ]
+    },
+    "source": "inv-001-v1.md",
+    "sha256": "c2e43e76b20b507611cbf5735a99c123795c604d3f3c7bbcc4076b458fc4d8d0",
+    "section_topic_groups": {
+      "2.2": [
+        [
+          "inventory",
+          "stock",
+          "cycle count"
+        ],
+        [
+          "record",
+          "recorded",
+          "log",
+          "written",
+          "write",
+          "document",
+          "fields"
+        ],
+        [
+          "second count",
+          "second time",
+          "counted again",
+          "recount",
+          "re count",
+          "both counts"
+        ]
+      ]
+    }
+  },
+  {
+    "key": "INV-001",
+    "revision": 2,
+    "organization": "harbor-finch",
+    "effective_from": "2025-12-15",
+    "effective_until": null,
+    "actors": [
+      "analyst",
+      "east-analyst"
+    ],
+    "sections": {
+      "2.1": [
+        "cycle count tolerance",
+        "inventory recount threshold"
+      ],
+      "2.2": [
+        "cycle count evidence",
+        "inventory recount record"
+      ]
+    },
+    "source": "inv-001-v2.md",
+    "sha256": "06fcc1a83a32d5a3c321f743b0c3ba49b0c5b9a0366f593e8a36d103776b8c35",
+    "section_topic_groups": {
+      "2.2": [
+        [
+          "inventory",
+          "stock",
+          "cycle count"
+        ],
+        [
+          "record",
+          "recorded",
+          "log",
+          "written",
+          "write",
+          "document",
+          "fields"
+        ],
+        [
+          "second count",
+          "second time",
+          "counted again",
+          "recount",
+          "re count",
+          "both counts"
+        ]
+      ]
+    }
+  },
+  {
+    "key": "SEC-001",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": null,
+    "actors": [
+      "analyst"
+    ],
+    "sections": {
+      "1": [
+        "customer data export",
+        "customer export approval"
+      ],
+      "2": [
+        "export retention",
+        "customer export retention"
+      ]
+    },
+    "source": "sec-001-v1.md",
+    "sha256": "7d3646d15f356f1d5edee48e1653c9bdde1e91e18d828a766127ad103d6265cd"
+  },
+  {
+    "key": "OPS-001",
+    "revision": 1,
+    "organization": "harbor-finch",
+    "effective_from": "2025-01-01",
+    "effective_until": null,
+    "actors": [
+      "analyst",
+      "east-analyst"
+    ],
+    "sections": {
+      "1": [
+        "warehouse incident log",
+        "log a warehouse incident"
+      ],
+      "2": [
+        "incident handover",
+        "incident shift handover"
+      ]
+    },
+    "source": "ops-001-v1.md",
+    "sha256": "4dedd157df43fdab87d68e3d9768acd0c9feaeaab2f07fe0a3f3523ebfe5ef26"
+  }
+]

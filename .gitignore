@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.opspilot-secrets/
+.opspilot-state/
+.opspilot-runtime/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+dist/
+*.tsbuildinfo
+test-results/
+/HANDOFF.md
