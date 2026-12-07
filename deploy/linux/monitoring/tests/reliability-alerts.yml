@@ -1,0 +1,40 @@
+rule_files:
+  - ../opspilot-alerts.yml
+evaluation_interval: 30s
+
+tests:
+  - interval: 30s
+    input_series:
+      - series: 'up{job="opspilot",instance="drill"}'
+        values: '1 0x4 1'
+      - series: 'opspilot_postgres_up{job="opspilot",instance="drill"}'
+        values: '1 0x2 1x2'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: OpsPilotPostgresUnavailable
+        exp_alerts: []
+      - eval_time: 1m30s
+        alertname: OpsPilotPostgresUnavailable
+        exp_alerts:
+          - exp_labels:
+              job: opspilot
+              instance: drill
+            exp_annotations:
+              summary: The OpsPilot scoped PostgreSQL check is failing.
+      - eval_time: 2m
+        alertname: OpsPilotPostgresUnavailable
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: LabMetricsTargetDown
+        exp_alerts: []
+      - eval_time: 2m30s
+        alertname: LabMetricsTargetDown
+        exp_alerts:
+          - exp_labels:
+              job: opspilot
+              instance: drill
+            exp_annotations:
+              summary: A lab metrics target has failed its scrapes.
+      - eval_time: 3m
+        alertname: LabMetricsTargetDown
+        exp_alerts: []

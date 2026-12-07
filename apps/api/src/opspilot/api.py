@@ -22,6 +22,7 @@ from .delivery import Analysis, ScopeDenied, analyze_delivery, delivery_principa
 from .delivery_graph import IntentClassifier
 from .delivery_store import DeliveryReader, DeliveryStoreUnavailable, Principal
 from .fixtures import ORGANIZATION
+from .infrastructure_api import infrastructure_router, initialize_history, load_admin_token
 from .ollama import classify_delivery
 from .policies import PolicyEmbeddings, PolicyRanker, lookup_policy, resolve_citation
 from .policy_evidence import PolicyCitation, PolicyFinding
@@ -114,8 +115,36 @@ def create_app(*, run_db_path: Path | None = None) -> FastAPI:
         from .postgres_store import PostgresSettings
 
         policy_ranker = PostgresPolicyRanker(PostgresSettings.from_env())
+    telemetry = None
+    if os.environ.get("OPSPILOT_PROMETHEUS") == "1":
+        from .monitoring import LabMetrics, RequestMetricsMiddleware
+
+        postgres_check = None
+        if reader is not None or policy_ranker is not None:
+            from psycopg import Error
+
+            from .postgres_store import READER_ROLES, PostgresSettings
+
+            settings = PostgresSettings.from_env()
+
+            def postgres_check() -> bool:
+                try:
+                    with settings.connect(READER_ROLES["east-analyst"]) as connection:
+                        connection.read_only = True
+                        connection.execute("SET LOCAL statement_timeout = '1s'")
+                        return connection.execute("SELECT 1").fetchone() == (1,)
+                except (Error, OSError, ValueError):
+                    return False
+
+        telemetry = LabMetrics(postgres_check)
+        if reader is not None:
+            reader = telemetry.time_database("delivery", reader)
+        if policy_ranker is not None:
+            policy_ranker = telemetry.time_database("policy", policy_ranker)
     store = RunStore(run_db_path or Path(os.environ.get("OPSPILOT_RUN_DB", ".opspilot-state/runs.sqlite3")))
     purchases = PurchaseStore(store)
+    admin_token_path = os.environ.get("OPSPILOT_AIOPS_TOKEN_FILE")
+    admin_token = load_admin_token(Path(admin_token_path)) if admin_token_path is not None else None
     metrics_file = os.environ.get("OPSPILOT_METRICS_FILE")
     metrics_path = Path(metrics_file) if metrics_file else None
 
@@ -123,12 +152,16 @@ def create_app(*, run_db_path: Path | None = None) -> FastAPI:
     async def lifespan(_app: FastAPI):
         await asyncio.to_thread(store.initialize)
         await asyncio.to_thread(purchases.initialize)
+        if admin_token is not None:
+            await asyncio.to_thread(initialize_history, store)
         stop = asyncio.Event()
         worker = asyncio.create_task(work_delivery_runs(
             store, reader, stop, classifier=classifier, embeddings=embeddings, policy_ranker=policy_ranker,
-            metrics_path=metrics_path,
+            metrics_path=metrics_path, telemetry=telemetry,
         ))
-        purchase_worker = asyncio.create_task(work_purchase_reviews(purchases, stop, metrics_path=metrics_path))
+        purchase_worker = asyncio.create_task(work_purchase_reviews(
+            purchases, stop, metrics_path=metrics_path, telemetry=telemetry,
+        ))
         try:
             yield
         finally:
@@ -140,6 +173,14 @@ def create_app(*, run_db_path: Path | None = None) -> FastAPI:
     )
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
     app.include_router(purchase_router(purchases))
+    if admin_token is not None:
+        prometheus_port = int(os.environ.get("OPSPILOT_AIOPS_PROMETHEUS_PORT", "9090"))
+        if not 1 <= prometheus_port <= 65535:
+            raise ValueError("AIOps Prometheus port must be between 1 and 65535.")
+        app.include_router(infrastructure_router(store, admin_token, prometheus_port))
+    if telemetry is not None:
+        app.add_middleware(RequestMetricsMiddleware, metrics=telemetry)
+        app.add_api_route("/metrics", telemetry.scrape, methods=["GET"], include_in_schema=False)
 
     @app.get("/api/v1/health")
     def health() -> dict[str, str]:

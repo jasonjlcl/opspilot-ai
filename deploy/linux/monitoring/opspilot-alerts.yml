@@ -1,0 +1,26 @@
+groups:
+  - name: opspilot-lab
+    rules:
+      - alert: LabMetricsTargetDown
+        expr: up{job=~"opspilot|node"} == 0
+        for: 2m
+        annotations:
+          summary: A lab metrics target has failed its scrapes.
+      - alert: OpsPilotPostgresUnavailable
+        expr: opspilot_postgres_up == 0
+        for: 1m
+        annotations:
+          summary: The OpsPilot scoped PostgreSQL check is failing.
+      - alert: LabRootDiskAbove85Percent
+        expr: 1 - node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} > 0.85
+        for: 5m
+        annotations:
+          summary: Ubuntu root filesystem is more than 85% used.
+      - alert: OpsPilotApiErrorRatioHigh
+        expr: |
+          sum(rate(opspilot_http_requests_total{status_class="5xx"}[5m]))
+            / clamp_min(sum(rate(opspilot_http_requests_total[5m])), 0.001) > 0.10
+          and sum(increase(opspilot_http_requests_total[5m])) >= 10
+        for: 2m
+        annotations:
+          summary: Over 10% of API responses are server errors during a window with at least ten requests.

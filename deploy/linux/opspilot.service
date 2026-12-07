@@ -1,0 +1,25 @@
+[Unit]
+Description=OpsPilot AI fixture API
+After=network.target
+
+[Service]
+Type=exec
+User=opspilot
+Group=opspilot
+WorkingDirectory=/opt/opspilot/current
+EnvironmentFile=/etc/opspilot/fixture.env
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/opspilot/current/.venv/bin/python -m uvicorn opspilot.api:app --app-dir apps/api/src --host 127.0.0.1 --port 18080 --workers 1 --no-proxy-headers --no-access-log
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=35
+StateDirectory=opspilot
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

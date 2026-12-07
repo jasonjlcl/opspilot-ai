@@ -1,0 +1,151 @@
+{
+  "uid": "opspilot-application",
+  "title": "OpsPilot application health",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "tags": [
+    "opspilot",
+    "ubuntu"
+  ],
+  "timezone": "browser",
+  "refresh": "30s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "title": "API scrape status",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "opspilot-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "opspilot-prometheus"
+          },
+          "expr": "up{job=\"opspilot\"}",
+          "legendFormat": "1 = responding",
+          "instant": true
+        }
+      ],
+      "id": 1,
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "API requests in selected window",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "opspilot-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "opspilot-prometheus"
+          },
+          "expr": "sum(increase(opspilot_http_requests_total[$__range]))",
+          "legendFormat": "Requests",
+          "instant": true
+        }
+      ],
+      "id": 2,
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 0
+      }
+    },
+    {
+      "title": "Requests per second by status class",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "opspilot-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "opspilot-prometheus"
+          },
+          "expr": "sum by (status_class) (rate(opspilot_http_requests_total[5m]))",
+          "legendFormat": "{{status_class}}",
+          "instant": false
+        }
+      ],
+      "id": 3,
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 8
+      }
+    },
+    {
+      "title": "API p95 latency excluding streams",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "opspilot-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "opspilot-prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(opspilot_http_request_duration_seconds_bucket{route!~\".*/events\"}[5m])))",
+          "legendFormat": "p95",
+          "instant": false
+        }
+      ],
+      "id": 4,
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 8
+      }
+    }
+  ]
+}

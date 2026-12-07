@@ -4,6 +4,8 @@ The default workspace uses deterministic rules, in-memory SQLite reads and a pri
 
 [Start the demo](#start-the-demo) · [Delivery intent model](#local-delivery-intent-checking) · [Semantic policy search](#semantic-policy-search) · [PostgreSQL](#postgresql-delivery-reader) · [pgvector](#pgvector-policy-search) · [Verification](#verify-locally)
 
+For the private Ubuntu VM deployment, use the [Linux deployment guide](LINUX_DEPLOYMENT.md).
+
 ## Start the demo
 
 Install dependencies from the checked-in Python and frontend lockfiles. The standard Python environment includes the MCP SDK used by the purchase simulator. [MCP Python SDK](https://pypi.org/project/mcp/1.30.0/)

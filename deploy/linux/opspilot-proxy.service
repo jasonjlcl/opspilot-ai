@@ -1,0 +1,22 @@
+[Unit]
+Description=OpsPilot AI loopback NGINX
+Wants=opspilot.service
+After=opspilot.service
+
+[Service]
+Type=exec
+DynamicUser=yes
+RuntimeDirectory=opspilot-proxy
+WorkingDirectory=/run/opspilot-proxy
+ExecStartPre=/usr/sbin/nginx -t -p /run/opspilot-proxy/ -c /etc/opspilot/nginx.conf
+ExecStart=/usr/sbin/nginx -p /run/opspilot-proxy/ -c /etc/opspilot/nginx.conf -g "daemon off;"
+Restart=on-failure
+RestartSec=2
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

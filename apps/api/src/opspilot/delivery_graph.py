@@ -4,7 +4,7 @@ import re
 from calendar import monthrange
 from collections.abc import Callable
 from dataclasses import dataclass, replace
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Literal, NotRequired, TypedDict
 
@@ -27,6 +27,7 @@ from .delivery import (
 )
 from .delivery_store import DeliveryReader, DeliveryRows
 from .fixtures import DEMO_DATE
+from .infrastructure import Diagnosis, Diagnostics, Evidence, Topic, classify, explain
 from .ollama import DeliveryIntent, ModelUsage, OllamaError, OllamaMeasurements
 from .policies import PolicyEmbeddings, PolicyRanker, explicit_question_dates, lookup_policy, split_policy_question
 from .purchase_tool import apply_purchase_tool
@@ -47,6 +48,12 @@ class WorkflowState(TypedDict):
     proposal_id: NotRequired[str]
     approval: NotRequired[SimulationApproval]
     simulation: NotRequired[SimulationResult]
+    infrastructure_question: NotRequired[str]
+    infrastructure_at: NotRequired[datetime]
+    infrastructure_topic: NotRequired[Topic | None]
+    infrastructure_evidence: NotRequired[list[Evidence]]
+    infrastructure_missing: NotRequired[list[str]]
+    diagnosis: NotRequired[Diagnosis]
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,9 +67,12 @@ class WorkflowContext:
     purchases: PurchaseStore | None = None
     simulate: Callable[[Path, SimulationApproval], SimulationResult] = apply_purchase_tool
     publish_purchase: Callable[[PurchaseStage], None] | None = None
+    diagnostics: Diagnostics | None = None
 
 
-def _entry(state: WorkflowState) -> Literal["validate_request", "check_review"]:
+def _entry(state: WorkflowState) -> Literal["validate_request", "check_review", "classify_infrastructure"]:
+    if "infrastructure_question" in state:
+        return "classify_infrastructure"
     return "check_review" if "proposal_id" in state else "validate_request"
 
 
@@ -205,6 +215,28 @@ def _simulate_purchase(state: WorkflowState, runtime: Runtime[WorkflowContext]) 
     return {"simulation": result}
 
 
+def _classify_infrastructure(state: WorkflowState) -> dict[str, Topic | None]:
+    return {"infrastructure_topic": classify(state["infrastructure_question"])}
+
+
+def _collect_infrastructure(
+    state: WorkflowState, runtime: Runtime[WorkflowContext],
+) -> dict[str, list[Evidence] | list[str]]:
+    topic = state["infrastructure_topic"]
+    if topic is None:
+        return {"infrastructure_evidence": [], "infrastructure_missing": []}
+    diagnostics = runtime.context.diagnostics
+    assert diagnostics is not None
+    evidence, missing = diagnostics.collect(topic, state["infrastructure_at"])
+    return {"infrastructure_evidence": evidence, "infrastructure_missing": missing}
+
+
+def _explain_infrastructure(state: WorkflowState) -> dict[str, Diagnosis]:
+    return {"diagnosis": explain(
+        state["infrastructure_topic"], state["infrastructure_evidence"], state["infrastructure_missing"],
+    )}
+
+
 _GRAPH = (
     StateGraph(WorkflowState, context_schema=WorkflowContext)
     .add_node("validate_request", _validate_request)
@@ -214,7 +246,13 @@ _GRAPH = (
     .add_node("find_policy", _find_policy)
     .add_node("check_review", _check_review)
     .add_node("simulate_purchase", _simulate_purchase)
+    .add_node("classify_infrastructure", _classify_infrastructure)
+    .add_node("collect_infrastructure", _collect_infrastructure)
+    .add_node("explain_infrastructure", _explain_infrastructure)
     .add_conditional_edges(START, _entry)
+    .add_edge("classify_infrastructure", "collect_infrastructure")
+    .add_edge("collect_infrastructure", "explain_infrastructure")
+    .add_edge("explain_infrastructure", END)
     .add_conditional_edges("validate_request", _after_validation)
     .add_edge("read_rows", "analyze_rows")
     .add_conditional_edges("analyze_rows", _after_analysis)
@@ -262,3 +300,13 @@ def resume_purchase_graph(
             context=WorkflowContext(purchases=store, simulate=simulate, publish_purchase=publish),
         )
     return state.get("simulation")
+
+
+def run_infrastructure_graph(question: str, at: datetime, diagnostics: Diagnostics) -> Diagnosis:
+    with tracing_context(enabled=False):
+        state = _GRAPH.invoke(
+            {"infrastructure_question": question, "infrastructure_at": at},
+            config={"recursion_limit": 4},
+            context=WorkflowContext(diagnostics=diagnostics),
+        )
+    return state["diagnosis"]

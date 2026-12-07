@@ -234,6 +234,62 @@ On the same fresh 16-question holdout, the deterministic matcher returned 5/10 e
 
 The four README screenshots came from a running local Vite and FastAPI fixture session with a disposable SQLite journal. The purchase screen followed a submission by the East analyst, a decision under the East manager identity and a receipt from the local simulator. The live PostgreSQL, pgvector and Ollama measurements remain the dated release evidence above. [Workflow screenshots](README.md#four-workflows-in-the-running-app)
 
+## Linux lab phase 1
+
+**7 December 2026.** The user approved the fixture deployment in the existing Ubuntu guest. Read-only inspection confirmed Ubuntu 24.04.5 ARM64, 2 vCPUs, 3.8 GiB usable memory, and 16 GiB free. The existing home-lab API and NGINX occupied ports 8000 and 80. OpsPilot uses a separate Uvicorn service on loopback port 18080 and a dedicated NGINX process on loopback port 18088. A tunnel-only SSH account can forward the OpsPilot port. The existing API and NGINX kept their process IDs and returned HTTP 200 after deployment.
+
+- Built the published application's fixture source on guest ARM64 using Python 3.13.18, uv 0.13.7, and Node 26.13.0. The locked verifier passed **54** Python tests and skipped **14** optional tests. The lock check and frontend build passed. The graders recorded **8/8** delivery cases per path, **6/6** policy workflows, and **5/5** purchase workflows.
+- Exercised all four workflows in a browser through the SSH forward. Independently checked Host and Origin denial, scoped history, stream and report access, and event replay after a saved event ID. A controlled API restart returned the expected tunneled health response in **0.94 s** in one observed run, with the prior investigation, events, and simulation receipt intact. This is a single lab observation.
+- Confirmed direct access on the guest network interface failed and the SSH account could neither run a shell command nor forward the unrelated API port. The dedicated journal directory and file had modes 0700 and 0600. PostgreSQL, Ollama, monitoring, and infrastructure diagnostics remain later milestones. [Linux setup and rollback](docs/LINUX_DEPLOYMENT.md)
+
+## Linux lab phase 2
+
+**7 December 2026.** Verified that macOS forwards a loopback port to the guest's loopback NGINX endpoint. Ubuntu's OpsPilot proxy and API listen only on loopback. The SSH account can forward only to the OpsPilot proxy. The guest's existing SSH and home-lab web listeners retain their original scope. UFW was inactive. The review required no firewall or service-configuration changes.
+
+A controlled reboot produced a new boot ID. OpsPilot and both existing lab services started again, and the Mac tunnel was reestablished. Verified direct access denial for both OpsPilot guest ports, SSH command and direct-API forwarding denial, rejected Host and Origin values, scoped investigation, stream and report access, and replay from the last event ID. The saved investigation, event sequence, and approval receipts matched the pre-reboot snapshot. This was a single scheduled reboot with fixture data. [Networking guide and checks](docs/LINUX_NETWORKING.md)
+
+## Linux lab phase 3
+
+**7 December 2026.** Added a dedicated native PostgreSQL 18.7 and pgvector 0.8.7 cluster on guest loopback port 55433. The existing bootstrap seeded 2,004 synthetic shipment rows and published 27 policy vectors with the cached BGE model on Ubuntu ARM64. The API reads through scoped credentials. The setup role's login is disabled in normal operation. Cut over to a separate release and retained the fixture release and original environment for rollback.
+
+- The full suite passed **68/68** tests, including all **7/7** live database cases. Ubuntu pgvector reproduced expected citation counts of **19/20** for development, **10/10** for the original regression set, and **9/10** for the fresh holdout. Each set's expected abstentions passed, at **16/16**, **6/6**, and **6/6**. The fresh holdout's correct clause reached the top five on **10/10** answerable questions. R04 and S09 remained the recorded misses.
+- Verified the PostgreSQL dump by restoring it into a separate manual cluster, comparing shipment and vector contents, and checking East-only read access. The restored cluster is stopped. A separate consistent SQLite backup and restore passed integrity and foreign key checks and preserved the four runs, 25 events, and one receipt recorded at backup time.
+- The running browser demo showed PostgreSQL-backed delivery counts, a semantic policy citation, the capacity reading, and the saved receipt. The guest-facing database port rejected a connection. Both pre-existing lab services still returned HTTP 200. [Ubuntu database and recovery guide](docs/LINUX_DATABASE.md)
+
+## Linux lab phase 4
+
+**7 December 2026.** Added and installed Ubuntu commands for health checks, named backups, isolated restore verification, release switching, and rollback. The health check exercises delivery and policy through the running proxy. Deployment checks root ownership and file modes before switching. The script rejected writable uv lock files in the older releases, and their permissions were tightened before retrying.
+
+- A new PostgreSQL and SQLite backup and the retained Phase 3 set both passed restore verification. A changed copy failed checksum verification, and a repeated backup label was refused.
+- A missing release failed preflight. Repeating the active PostgreSQL release kept its API PID. Switched to the prior fixture release and rolled back to the PostgreSQL release using the commands. The scoped journal history matched across both switches. In the browser, the earlier policy result and simulated receipt reopened. The existing lab API and NGINX remained active.
+- Backups run on demand. Phase 6 separately measured automatic recovery from a forced process termination. An injected release startup failure remains a separate exercise. [Operations runbook](docs/LINUX_OPERATIONS.md)
+
+## Linux lab phase 5
+
+**7 December 2026.** Installed native Prometheus, Node Exporter, and Grafana OSS in Ubuntu. Added opt-in aggregate API and workflow metrics, including bounded stage timings and a scoped PostgreSQL probe. All monitoring services listen on guest loopback. Extended the existing tunnel account to the Grafana Viewer endpoint. Prometheus and the exporter remain guest-only. Applied 30-second sampling and a three-day time limit plus a 256 MB limit for stored Prometheus blocks.
+
+- Ubuntu passed **63** tests and skipped **7** opt-in live database tests. Both scrape targets were up and live Prometheus accepted all **30** dashboard expressions. Exercised database reads, semantic retrieval, a scope denial and a simulated approval. Verified that the scrape omitted their request text, SQL and identifiers. The app proxy returned 404 for the raw metrics path.
+- All five dashboards were provisioned. The browser displayed live Ubuntu and database data. Direct guest access to all three monitoring ports failed. Both home-lab services still returned HTTP 200.
+- The VM initially lagged the Mac by about 51 minutes. Restarted the existing time-sync service and verified agreement before the browser check. The guest had about 2.8 GiB available and no swap after setup and browser verification. Ollama stayed off, and alert rules evaluate locally. [Monitoring guide](docs/LINUX_MONITORING.md)
+
+## Linux lab phase 6
+
+**7 December 2026.** Rehearsed service failure and recovery on disposable loopback listeners using a separate FastAPI unit, Prometheus process, PostgreSQL restore cluster, and SQLite journal. Set draft demo objectives for availability, latency, workflow recovery and local restore. No application logic changed for the drills.
+
+- The API recovered in **3.45 s** after termination. The same investigation completed in **30.05 s**. SSE replay preserved the event sequence and the simulated purchase kept one receipt.
+- Scoped delivery failed with HTTP 503 during the database outage and worked **2.30 s** after starting the restore cluster. Missing, malformed and slow model responses fell back to the same deterministic evidence in three synthetic tests. The delivery probe passed **30/30** on direct loopback with p95 **12 ms**.
+- The API served its scoped query during the monitoring outage. Six alert-rule assertions passed. A disposable database and journal restore verified data, scope and the saved receipt in **1.17 s**. The regular OpsPilot API, NGINX and monitoring were healthy after cleanup.
+
+[Recorded drills and incident runbook](docs/LINUX_RELIABILITY.md) · [Deterministic alert rule checks](deploy/linux/monitoring/tests/reliability-alerts.yml)
+
+## Linux lab phase 7
+
+**7 December 2026.** Added an opt-in AIOps branch to the existing LangGraph. A private administrator token enables the API independently of fixture business identities. Fixed read-only Prometheus queries and bounded failure-code reads support ten topics. The journal keeps evidence and omits raw question text and the credential.
+
+- Ubuntu verification exercised all ten example questions. The isolated API read the standing lab's PostgreSQL and host metrics, then a disposable collector measured the test API process. The same API returned a recorded scope-denial cause, detected a process start-time change, and reopened saved evidence across restart. Low sample counts and disabled inference limited several answers. The in-app browser denied a request with no administrator token.
+- The local Python suite passed **77** tests and skipped **14** optional database or cached-model checks. After **25** synthetic delivery requests, the current p95 became available while the preceding window still lacked enough samples.
+- Changes are local. The existing lab release was kept running and Phase 7 is available in an opt-in private process. The separate infrastructure MCP server and React System Health workspace are later milestones. [AIOps implementation and setup](docs/LINUX_AIOPS.md)
+
 ## Phase 0 commands for review
 
 Run these read-only checks from the project root after an environment change. The Docker daemon probe targets the default Colima socket with a blank Docker config and prints only the server version. Use the intended profile's socket for a different local profile.

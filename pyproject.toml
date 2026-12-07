@@ -13,6 +13,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+monitoring = ["prometheus-client>=0.22,<1"]
 postgres = ["psycopg[binary]>=3.2,<4"]
 embeddings = [
     "numpy>=2.2,<3",
