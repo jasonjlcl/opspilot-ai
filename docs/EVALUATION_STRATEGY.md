@@ -1,6 +1,6 @@
 # Evaluation and observability strategy
 
-**Status:** Delivery, policy retrieval, and simulated purchase checks are runnable locally. See the plan for measured results.
+The 36 numbered cases below are the original evaluation plan. The implemented delivery and workflow graders cover subsets of that plan. Policy retrieval has separate development, regression and fresh holdout sets. [Measured results and denominators](../README.md#what-the-evaluations-show)
 
 ## Reproducible protocol
 
@@ -75,17 +75,17 @@ Add explicit unit cases for a rejected approver path, replayed and modified idem
 
 ### First runnable workflow comparison
 
-`python -m opspilot.evaluate_delivery` runs E01–E03, E15–E16, E18, E20, and E23 against the direct delivery function and the graph in fixture mode. It checks structured facts against the documented scenario and counts the number of reader invocations. The report lists failed fields by case ID and records in-process fixture timings. A separate worker integration check covers E36 with an unavailable metrics file. [Run the fixture comparison](../README.md#verify-locally)
+`python -m opspilot.evaluate_delivery` runs E01–E03, E15–E16, E18, E20, and E23 against the direct delivery function and the graph in fixture mode. It checks structured facts against the documented scenario and counts the number of reader invocations. The report lists failed fields by case ID and records in-process fixture timings. A separate worker integration check covers E36 with an unavailable metrics file. [Run the fixture comparison](SETUP_GUIDE.md#verify-locally)
 
 ### Policy and purchase workflow checks
 
 `python -m opspilot.evaluate_workflows` evaluates the FastAPI routes, saved investigations and events, and the simulated purchase ledger against a disposable SQLite database. Use `--policy-mode semantic` to run the same checks with the cached BGE-small CPU embedder. W01 checks the existing delivery-and-policy workflow using canonical delivery counts and the warehouse escalation clause. W02 checks a regression paraphrase that returns an abstention in fixture mode and a citation in semantic mode. These workflow checks use known examples. Use the dedicated policy holdout evaluator to measure retrieval quality.
 
-The workflow grader checks the cited meal-cap verdict in E11, historical evidence in E12, the scoped capacity reading and escalation citation in E13, and abstention in E19. Purchase cases cover E14 approval and receipt replay, E17 required fields, E22 quote validation and citation, E24 requester denial, and E35 repeated decisions after expiry. The median timing includes API calls, polling, and any worker time involved in each case. [Run the workflow checks](../README.md#verify-locally)
+The workflow grader checks the cited meal-cap verdict in E11, historical evidence in E12, the scoped capacity reading and escalation citation in E13, and abstention in E19. Purchase cases cover E14 approval and receipt replay, E17 required fields, E22 quote validation and citation, E24 requester denial, and E35 repeated decisions after expiry. The median timing includes API calls, polling, and any worker time involved in each case. [Run the workflow checks](SETUP_GUIDE.md#verify-locally)
 
 ## Local instrumentation
 
-The workers can write local JSON lines through `OPSPILOT_METRICS_FILE`. Investigation records include the durable run ID, terminal outcome, elapsed worker time, and fixed stage names with offsets. Model checks and saved policy lookups have start and completion offsets. A validated Ollama response adds the model name and input and output token counts. A purchase record includes the proposal ID, one review attempt's outcome, and offsets for the saved-review check and any MCP tool call. The E36 and purchase checks verify that an unavailable file produces a generic warning while saved results remain available. [Enable local timings](../README.md#opt-in-to-local-workflow-timings)
+The workers can write local JSON lines through `OPSPILOT_METRICS_FILE`. Investigation records include the durable run ID, terminal outcome, elapsed worker time, and fixed stage names with offsets. Model checks and saved policy lookups have start and completion offsets. A validated Ollama response adds the model name and input and output token counts. A purchase record includes the proposal ID, one review attempt's outcome, and offsets for the saved-review check and any MCP tool call. The E36 and purchase checks verify that an unavailable file produces a generic warning while saved results remain available. [Enable local timings](SETUP_GUIDE.md#local-workflow-timings)
 
 ### Planned instrumentation
 

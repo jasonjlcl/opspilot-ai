@@ -1,6 +1,6 @@
 # OpsPilot AI — Project overview
 
-**Status:** Proposed for review · **Planning date:** 1 December 2026
+This is the original project brief from 1 December 2026. The local release now includes all four workflows. [Current portfolio overview](../README.md)
 
 OpsPilot AI is an agentic business operations platform for **Harbor Finch Logistics**, a fictional parcel delivery and e-commerce fulfillment company. The portfolio project shows how a business user can ask a natural-language question, see how it was answered, and review proposed actions in an approval workflow. The engineering focus is on dependable execution and explainable trade-offs.
 

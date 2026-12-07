@@ -1,5 +1,7 @@
 # Database and synthetic dataset
 
+The annual schema and generator below describe the planned dataset. The local release seeds two delivery months and one dated sort-capacity reading. The application journal uses SQLite. [Bundled data contract](../apps/api/src/opspilot/data/harbor-finch-v1.json) · [Database setup](SETUP_GUIDE.md#postgresql-delivery-reader)
+
 Use PostgreSQL 18. Model Harbor Finch Logistics as one fictional organization with three hubs and a small second synthetic organization reserved for isolation tests. The generator covers **1 January–31 December 2025**. The demonstration uses the fixed time **8 January 2026 00:00 Asia/Singapore**.
 
 ## Types and schema conventions

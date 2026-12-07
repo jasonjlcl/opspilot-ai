@@ -1,5 +1,7 @@
 # System architecture
 
+The diagrams below describe the **original target architecture**. The running demo keeps its journal in SQLite, uses fixed SQL and enables PostgreSQL, vector search and local inference independently. [Current architecture diagram](../README.md#how-the-workspace-works)
+
 **Decision:** A modular monolith with one LangGraph graph and a small set of capability-scoped tools. Use one codebase on the Mac. The frontend, API, model, and embedding runtime execute locally. Bind exposed services to loopback and reserve Colima for PostgreSQL/pgvector.
 
 ## System context

@@ -6,7 +6,7 @@ OpsPilot runs on the existing Mac. Local generation, embeddings, database, stora
 
 ## Hardware baseline
 
-The prior [hardware assessment](../../hardware_assessment.md) measured the 15-inch MacBook Air M5 (2026), 10 CPU and 10 GPU cores, 24 GiB unified memory, 1 TB SSD, and 816.3 GiB available at assessment. It verified native developer CLI availability and did not establish a running Docker daemon, PostgreSQL readiness, or local model throughput. The earlier report considered multiple infrastructure options. The current project plan selects the local-only path.
+The original hardware assessment, summarized here, measured the 15-inch MacBook Air M5 (2026), 10 CPU and 10 GPU cores, 24 GiB unified memory, 1 TB SSD, and 816.3 GiB available at assessment. It verified native developer CLI availability and did not establish a running Docker daemon, PostgreSQL readiness, or local model throughput. The earlier report considered multiple infrastructure options. The current project plan selects the local-only path.
 
 | Phase and workload | Estimated whole-Mac RAM | Colima VM | Estimated DB storage | Estimated host CPU and key constraint |
 |---|---:|---|---:|---|

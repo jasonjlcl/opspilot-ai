@@ -1,5 +1,7 @@
 # Security and reliability design
 
+This document records the target controls. The demo implements loopback fixture identities, scoped reads, fixed SQL and a local approval ledger. OIDC and SQL parsing are design proposals. [Implemented restrictions and recovery](../README.md#engineering-decisions-and-reliability)
+
 **Trust boundary:** All inputs from users, models, retrieved documents, and connectors are untrusted. The backend establishes identity, scope, permissions, side effects, and exit conditions. Synthetic records stay in a dedicated environment with simulated integrations.
 
 ## Identity and authorization

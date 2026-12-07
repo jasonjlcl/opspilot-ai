@@ -1,6 +1,6 @@
 # OpsPilot AI repository guidance
 
-Start with [PLANS.md](PLANS.md), the [product requirements](docs/PRODUCT_REQUIREMENTS.md), and [ADR 0001](docs/adr/0001-initial-architecture.md). The current implementation is the local fixture-backed delivery slice. Follow the recorded scope and approvals in PLANS.md.
+Start with [PLANS.md](PLANS.md), the [product requirements](docs/PRODUCT_REQUIREMENTS.md), and [ADR 0001](docs/adr/0001-initial-architecture.md). The local release includes delivery, policy, capacity and simulated purchase workflows. See the [portfolio overview](README.md) for implemented and optional capabilities. Follow the recorded scope and approvals in PLANS.md.
 
 - Keep a modular FastAPI monolith, one LangGraph graph, native development, and small changes. Explain what the change does, why it is needed, its failure boundary, and how to verify it.
 - Use synthetic fixtures or explicitly approved public data. Keep the project runnable on the Mac with loopback-only services, fixture identities, cached local models, and local logs. Use on-device inference and embeddings only.

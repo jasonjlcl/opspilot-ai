@@ -1,5 +1,7 @@
 # Agent design
 
+This design records the intended workflow contracts. The implemented graph uses fixed query shapes and resumes purchase processing from the decision in SQLite. [Running architecture](../README.md#how-the-workspace-works) · [Graph source](../apps/api/src/opspilot/delivery_graph.py)
+
 Use a single LangGraph `StateGraph`. The model proposes intent and tool arguments. The graph and application choose valid transitions and enforce allowed capabilities. Tools are logical components in one codebase. The custom MCP process in phase 4 has one explicit, simulated boundary.
 
 ## Select the least complex method

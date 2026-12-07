@@ -1,6 +1,7 @@
 # OpsPilot AI — Delivery plan
 
-**Status:** Local release verification is complete. All 68 Python tests passed with live PostgreSQL, pgvector, and cached BGE enabled. The updated Chrome regression passed, and the user reported completing the process-wide offline smoke. · **Updated:** 2 December 2026  
+**Status:** Local release verification is complete. All 68 Python tests passed with live PostgreSQL, pgvector, and cached BGE enabled. The updated Chrome regression passed, and the user reported completing the process-wide offline smoke. · **Release verified:** 2 December 2026
+
 **Project:** Fictional Harbor Finch Logistics
 
 The local-only decision covers model generation, embeddings, data storage, observability, identity, automated tests, and the demo. Setup can use approved package and model downloads. Routine runs use local files and services. The recurring service-fee target is **$0/month**.
@@ -106,7 +107,7 @@ opspilot-ai/
 
 - Added the PostgreSQL 18 Compose service, transactional schema bootstrap, repeatable fixture seeding, and separate read-only analyst logins. The PostgreSQL reporting view scopes rows by authenticated login. Both adapters run through the existing FastAPI route.
 - Verified the default fixture result, PostgreSQL adapter routing and parameter binding, secret-file handling, Compose syntax, uv lock, and frontend build.
-- Started PostgreSQL 18.7 on the dedicated Colima profile and bootstrapped all 2,004 synthetic rows. The full suite passed 30 tests, including all five live PostgreSQL checks. Those checks cover fixture parity, organization and hub scope, denied database privileges, repeatable seeding, and the durable worker's use of the scoped PostgreSQL reader. The temporary database was removed after verification. [Verification commands](README.md#verify-locally)
+- Started PostgreSQL 18.7 on the dedicated Colima profile and bootstrapped all 2,004 synthetic rows. The full suite passed 30 tests, including all five live PostgreSQL checks. Those checks cover fixture parity, organization and hub scope, denied database privileges, repeatable seeding, and the durable worker's use of the scoped PostgreSQL reader. The temporary database was removed after verification. [Verification commands](docs/SETUP_GUIDE.md#verify-locally)
 
 ## Durable run session evidence
 
@@ -114,13 +115,13 @@ opspilot-ai/
 - A demo actor can replay progress by `Last-Event-ID`, reopen their last ten runs, or reconnect after a browser reload. Fixture identities and the bounded SQL path remain the authority for allowed data.
 - The production frontend build passed. In the browser, the all-hubs analyst reopened the 93.0% to 86.0% fixture result after reload. The East-only analyst had an empty run history.
 - The worker now records intent, query validation, query completion, and analysis progress. The browser reopened the saved result and full sequence after reload. An East-only analyst's North Hub request showed a denial and stopped before the query stage. The updated fixture suite passed 25 tests, the frontend production build passed, and a client smoke check verified cursor replay after an interrupted stream. The five live PostgreSQL tests were skipped on this run.
-- [The README](README.md#use-local-postgresql) includes the dedicated Colima commands for a normal macOS Terminal. Runtime and event verification in fixture mode can proceed independently.
+- [The setup guide](docs/SETUP_GUIDE.md#postgresql-delivery-reader) includes the dedicated Colima commands for a normal macOS Terminal. Runtime and event verification in fixture mode can proceed independently.
 
 ## LangGraph implementation evidence
 
 - Locked LangGraph 1.2.25 and used one compiled graph for request validation, scoped reading, and deterministic analysis. Clarification exits before the SQL node. Scope denials produce a saved failure. The existing SQLite journal persists runs and events, and an interrupted read-only run can restart after its lease expires. [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
 - The full suite passed 31 tests, including all five live PostgreSQL checks. The graph matched the direct API response and used the East-only PostgreSQL reader. External tracing stayed disabled inside the graph when enabled by its caller. The frontend build and standard-library baseline command passed. The temporary database was removed after verification.
-- Added a standalone Ollama smoke command with a fixed synthetic prompt, strict response validation, a loopback connection, and bounded I/O. Its mock tests cover the request and measurements, malformed output, and timeout handling. [Smoke command](README.md#verify-locally)
+- Added a standalone Ollama smoke command with a fixed synthetic prompt, strict response validation, a loopback connection, and bounded I/O. Its mock tests cover the request and measurements, malformed output, and timeout handling. [Smoke command](docs/SETUP_GUIDE.md#local-delivery-intent-checking)
 
 ## On-device model evidence
 
@@ -135,7 +136,7 @@ opspilot-ai/
 
 - Locked Playwright 1.65.2 and added one end-to-end fixture journey. It checks the chart and counts, parameterized SQL evidence, progress replay, and East-only authorization. Temporary services and run data are isolated from the normal workspace.
 - Playwright discovered the test and started both services. Chrome aborted at macOS app registration in the restricted command session before the assertions ran. The same browser journey passed in the in-app browser against the isolated services. The Python suite passed **33 tests** with five live PostgreSQL checks skipped, and the frontend build passed.
-- The test passed in Chrome when run from macOS Terminal on 2 December 2026. Playwright's local result recorded `passed` with no failed tests. [Browser regression command](README.md#browser-regression)
+- The test passed in Chrome when run from macOS Terminal on 2 December 2026. Playwright's local result recorded `passed` with no failed tests. [Browser regression command](docs/SETUP_GUIDE.md#browser-regression)
 
 ## Policy fixture verification
 
@@ -147,13 +148,13 @@ opspilot-ai/
 - Cached BAAI BGE-small-en-v1.5 at revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`. The optional environment uses ONNX Runtime 1.32.0 on CPU. The runtime verifies both artifact hashes and disables ONNX Runtime telemetry. It uses exact in-process scoring over authorized, date-effective clauses on the seven-revision fixture corpus. [Pinned model files](https://huggingface.co/BAAI/bge-small-en-v1.5/tree/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a)
 - The cached-model API test found the expected citations for five paraphrases and abstained on five restricted or unsupported examples. A combined saved run returned the −7.0 percentage-point delivery change and semantically matched WH-003. A mocked API and worker test confirmed excluded revisions and restricted documents did not enter passage embedding.
 - With warmed passage vectors, 30 in-process CPU API calls across five distinct paraphrases measured **3.68 ms median** and **5.25 ms p95** including query encoding. These are initial fixture measurements. The detailed timing record is `.opspilot-runtime/bge-policy-smoke.json`.
-- The first semantic verification passed **39 tests** with the model test enabled. Five live PostgreSQL checks were skipped. The frontend build and offline lock check passed. [Reproduce semantic search](README.md#opt-in-to-semantic-policy-search)
+- The first semantic verification passed **39 tests** with the model test enabled. Five live PostgreSQL checks were skipped. The frontend build and offline lock check passed. [Reproduce semantic search](docs/SETUP_GUIDE.md#semantic-policy-search)
 
 ## pgvector and retrieval evaluation
 
 - Added the optional PostgreSQL vector publisher, reversible policy schema, and exact cosine reader. Publication is transactional. The reader checks the model and manifest fingerprint, uses the demo identity's read-only login, and filters by grants and date before ranking. The browser workflow still defaults to the fixture path. Compose configuration validation confirmed the versioned pgvector image and a loopback-only service.
 - On the 24-question pilot, BGE-small returned **11 of 12** expected versioned citations compared with **5 of 12** using phrase matching. Both modes abstained on all **12** negative examples. The semantic miss was R04, a procurement question worded as a manager sign-off and vendor quotation. The ranking settings were left unchanged after this evaluation.
-- With the cached-model test enabled, **42 tests passed** and the frontend built successfully. Seven live database tests were skipped while Colima was stopped. The two vector tests cover repeatable publication, database privilege enforcement, effective-date boundaries, and citation parity. [Local pgvector instructions](README.md#store-policy-vectors-in-local-postgresql)
+- With the cached-model test enabled, **42 tests passed** and the frontend built successfully. Seven live database tests were skipped while Colima was stopped. The two vector tests cover repeatable publication, database privilege enforcement, effective-date boundaries, and citation parity. [Local pgvector instructions](docs/SETUP_GUIDE.md#pgvector-policy-search)
 
 ## Expanded policy corpus evidence
 
@@ -165,13 +166,13 @@ opspilot-ai/
 
 - Added a separate 16-question holdout with ten expected citations and six expected abstentions. The development set remains unchanged. The score and margin settings were kept fixed during the holdout. The evaluator reports exact citation precision and whether the expected revision and section appeared among the five authorized semantic candidates.
 - With the cached BGE-small model, the correct section appeared in the top five for **10 of 10** answerable holdout requests and **19 of 20** answerable development requests. The final semantic answer returned **8 of 10** expected holdout citations and abstained on all **6** negative questions. Precision was **8 of 9** returned citations. H03 returned a neighboring inventory section and H06 missed the lost-parcel evidence clause. The phrase baseline returned **2 of 10** expected holdout citations and abstained on all six negative questions.
-- In the browser, INV-001 §2.1 showed the two-unit threshold for the current demo date and the three-unit threshold for 14 December 2025. The historical citation reopened after reload. The East-only analyst could not retrieve the restricted export clause. [Evaluation command](README.md#store-policy-vectors-in-local-postgresql)
+- In the browser, INV-001 §2.1 showed the two-unit threshold for the current demo date and the three-unit threshold for 14 December 2025. The historical citation reopened after reload. The East-only analyst could not retrieve the restricted export clause. [Evaluation command](docs/SETUP_GUIDE.md#policy-retrieval-benchmarks)
 - The model-enabled suite passed **44 tests**, and the frontend built successfully. Seven live database tests remained skipped because the Colima profile was stopped.
 
 ## Clause selection evidence
 
 - Added section-specific topic matching for inventory recount records and lost-parcel evidence and follow-up. These terms route recognized paraphrases through the saved investigation workflow. Access and effective dates still apply before section selection. A question that matches both lost-parcel clauses returns no citation. BGE-small scoring and answer cutoffs stayed unchanged.
-- The original holdout now serves as a regression set. Both prior misses were corrected and all **10 of 10** expected citations and **6 of 6** expected abstentions passed. The fresh, separate 16-question holdout found **10 of 10** relevant clauses in the top five, returned **9 of 10** expected citations, and passed **6 of 6** negative questions. All nine returned citations were correct. The remaining miss, S09, asked which paperwork to submit for a mileage claim. The 36-question development set remained at **19 of 20** expected citations and **16 of 16** expected abstentions. [Evaluation command](README.md#store-policy-vectors-in-local-postgresql)
+- The original holdout now serves as a regression set. Both prior misses were corrected and all **10 of 10** expected citations and **6 of 6** expected abstentions passed. The fresh, separate 16-question holdout found **10 of 10** relevant clauses in the top five, returned **9 of 10** expected citations, and passed **6 of 6** negative questions. All nine returned citations were correct. The remaining miss, S09, asked which paperwork to submit for a mileage claim. The 36-question development set remained at **19 of 20** expected citations and **16 of 16** expected abstentions. [Evaluation command](docs/SETUP_GUIDE.md#policy-retrieval-benchmarks)
 - The policy manifest changed. Republish the vectors before using an existing pgvector index. Live verification still requires the OpsPilot Colima profile to be started from macOS Terminal.
 - The model-enabled suite passed **45 tests** and the frontend build succeeded. Seven live database tests were skipped.
 
@@ -179,15 +180,15 @@ opspilot-ai/
 
 - Added the purchases API and workspace panel with separate analyst and East Hub manager views. The first implementation uses a structured proposal form and the local SQLite journal. Every review refers to the immutable proposal and its hash, the saved policy, and a 24-hour deadline. The East manager can review only East proposals and has no submission authority.
 - The worker reads a persisted approval, rechecks the reviewer, requester, scope, policy, and expiry, then commits one simulated receipt and its audit event in the same transaction. Tests covered simultaneous approvals, retries, wrong hub, self-review denial, missing quotes, rejection, expiration, policy drift, restart, and a rolled-back audit write.
-- In the browser, a SGD 2,500 proposal required a synthetic quote, appeared in the manager's queue, and produced one receipt that the requester reopened after reload. The model-enabled suite passed **49 tests** and the frontend build succeeded. Seven live database tests were skipped with Colima stopped. [Purchase demo](README.md#try-a-simulated-purchase-approval)
+- In the browser, a SGD 2,500 proposal required a synthetic quote, appeared in the manager's queue, and produced one receipt that the requester reopened after reload. The model-enabled suite passed **49 tests** and the frontend build succeeded. Seven live database tests were skipped with Colima stopped. [Purchase demo](README.md#two-minute-walkthrough)
 - The first simulation used an in-process SQLite worker.
 - The current worker resumes the same LangGraph from the SQLite review row, which serves as the durable approval checkpoint. It launches the fixed simulator-only MCP child process over stdio using SDK 1.30.0. The child rechecks the approval and commits the receipt and audit entry atomically. No separate LangGraph checkpoint store is used for this fixture workflow. [Official MCP Python SDK](https://pypi.org/project/mcp/1.30.0/)
 - Tests exercised the real stdio tool with an unapproved proposal, wrong hash, changed reviewer, and lost reply after commit. Retries returned the existing receipt. The model-enabled suite passed **51 tests**, and the frontend and offline lock checks passed. Seven live PostgreSQL tests remain skipped while Colima is stopped.
 
 ## Delivery evaluation evidence
 
-- Added a versioned fixture comparison for eight documented delivery cases. The direct and graph modes each passed **8 of 8**. The evaluator checked the reported counts and scope, insufficient-data outcomes, no SQL for clarification or scope denial, and one read for valid comparisons. Its timings measure the in-process fixture and graph paths. [Evaluation command](README.md#verify-locally)
-- Added opt-in local JSONL records for saved delivery runs with outcome, elapsed worker time, and stage offsets. The integration tests verify the record schema and owner-only file permissions, and cover E36 by making the file unavailable while the saved run and its events complete. [Enable local timings](README.md#opt-in-to-local-delivery-timings)
+- Added a versioned fixture comparison for eight documented delivery cases. The direct and graph modes each passed **8 of 8**. The evaluator checked the reported counts and scope, insufficient-data outcomes, no SQL for clarification or scope denial, and one read for valid comparisons. Its timings measure the in-process fixture and graph paths. [Evaluation command](docs/SETUP_GUIDE.md#verify-locally)
+- Added opt-in local JSONL records for saved delivery runs with outcome, elapsed worker time, and stage offsets. The integration tests verify the record schema and owner-only file permissions, and cover E36 by making the file unavailable while the saved run and its events complete. [Enable local timings](docs/SETUP_GUIDE.md#local-workflow-timings)
 - With the local embedding check enabled, **53 tests passed** and seven live PostgreSQL checks were skipped. The frontend build and offline dependency lock check passed.
 
 ## Local workflow evaluation and diagnostic evidence
@@ -203,8 +204,8 @@ opspilot-ai/
 | Automated regression | **56 passed, 7 skipped** with the cached embedding test enabled. The skips were five live PostgreSQL checks and two live pgvector checks. Frontend production build and `uv --no-cache lock --check --offline` passed. |
 
 - The workflow grader uses the existing combined delivery and policy path as W01. The planned E13 capacity query remains open. For E11 the grader checks the policy evidence for the cap. For E22 it checks the quote-required message and zero persisted proposals. The planned compliance verdict and citation on the validation response remain open. [Evaluation coverage](docs/EVALUATION_STRATEGY.md#policy-and-purchase-workflow-checks)
-- Verified that saved policy lookup and review attempts produce timing offsets, the JSONL file has mode `0600`, and records omit excerpts, purchase details, and approval hashes. An unavailable metrics sink produced a generic warning while the simulated purchase still saved its receipt. Review timings measure active worker attempts after a decision or expiry. [Local timing setup](README.md#opt-in-to-local-workflow-timings)
-- Both evaluation modes passed with a Python socket guard in the evaluator process. The guard observed zero outbound socket or DNS attempts and one loopback IPv6 capability probe from urllib3. The runner denied applying a nested macOS network sandbox for the process-wide offline smoke in this session. [Reproduce the workflow evaluations](README.md#verify-locally)
+- Verified that saved policy lookup and review attempts produce timing offsets, the JSONL file has mode `0600`, and records omit excerpts, purchase details, and approval hashes. An unavailable metrics sink produced a generic warning while the simulated purchase still saved its receipt. Review timings measure active worker attempts after a decision or expiry. [Local timing setup](docs/SETUP_GUIDE.md#local-workflow-timings)
+- Both evaluation modes passed with a Python socket guard in the evaluator process. The guard observed zero outbound socket or DNS attempts and one loopback IPv6 capability probe from urllib3. The runner denied applying a nested macOS network sandbox for the process-wide offline smoke in this session. [Reproduce the workflow evaluations](docs/SETUP_GUIDE.md#verify-locally)
 
 ## Fixture release and desktop verification
 
@@ -214,16 +215,24 @@ opspilot-ai/
 - The E11 grader checks the cited SGD 120 cap and rejects the SGD 130 amount as above cap. The historical test covers a one-cent boundary using the older SGD 100 cap. E22 returns a PROC-001 v1 §3.2 citation with the missing-quote validation and saves no proposal. E13 returns the East Hub reading of **120 / 100** on 15 December 2025 with the applicable WH-003 v1 §4 **110%** clause. Capacity uses a bounded SQLite query over one dated synthetic observation.
 - The JSONL diagnostics now retain the model name and input/output token counts after a validated Ollama reply. Stub tests cover confirmation, clarification, timeout fallback, and a denied request that invokes no model. After loopback permission was granted, cached Qwen3 4B on CPU confirmed the canonical result of **−7.0 pp**. The worker logged **172 input tokens**, **11 output tokens**, and **4,638.41 ms** of processing for that cold run. [Earlier CPU evidence](#on-device-model-evidence)
 - `sh scripts/verify-local.sh --cached-model` passed **61 tests**, with **7 live database checks skipped**. The offline lockfile check and production frontend build passed. Delivery passed **8/8** in both paths. In both fixture and cached BGE modes the workflow grader passed **6/6 policy** and **5/5 purchase** cases. The cached retrieval development, original regression, and fresh holdout results reproduced the prior citation and abstention counts. R04 and S09 remain misses.
-- Added a repeatable verifier, API examples, a demo script, and a case study. With loopback permission, Playwright reached both local servers and Chrome aborted before the assertions. In the in-app browser, reopened the saved delivery run after reload, downloaded both reports, and checked the file contents. The browser also showed the East capacity and escalation rule, the meal-cap verdict, and the missing-quote citation. The process-wide offline invocation was blocked by the nested sandbox restriction. This session used cached dependencies and models and incurred **$0 in cloud service fees**. [Verification commands](README.md#verify-locally) · [API examples](docs/API_EXAMPLES.md) · [Case study](docs/PORTFOLIO_CASE_STUDY.md)
-- The user then completed both desktop checks in macOS Terminal on 2 December 2026. Playwright's saved result at 22:57 Singapore time shows `passed` with no failed tests for the updated regression, which includes both downloads. Completion of the process-wide offline smoke is user-reported. The dedicated Colima Docker socket was still absent when checked. [Browser regression](README.md#browser-regression) · [Offline smoke](README.md#verify-locally)
+- Added a repeatable verifier, API examples, a demo script, and a case study. With loopback permission, Playwright reached both local servers and Chrome aborted before the assertions. In the in-app browser, reopened the saved delivery run after reload, downloaded both reports, and checked the file contents. The browser also showed the East capacity and escalation rule, the meal-cap verdict, and the missing-quote citation. The process-wide offline invocation was blocked by the nested sandbox restriction. This session used cached dependencies and models and incurred **$0 in cloud service fees**. [Verification commands](docs/SETUP_GUIDE.md#verify-locally) · [API examples](docs/API_EXAMPLES.md) · [Case study](docs/PORTFOLIO_CASE_STUDY.md)
+- The user then completed both desktop checks in macOS Terminal on 2 December 2026. Playwright's saved result at 22:57 Singapore time shows `passed` with no failed tests for the updated regression, which includes both downloads. Completion of the process-wide offline smoke is user-reported. The dedicated Colima Docker socket was still absent when checked. [Browser regression](docs/SETUP_GUIDE.md#browser-regression) · [Offline smoke](docs/SETUP_GUIDE.md#verify-locally)
 
 ## Live pgvector release verification
 
-**2 December 2026.** The first attempt reached the dedicated Colima profile, but `--pull never` blocked startup because the pinned image was absent. Running subsequent commands separately lost the database and Python settings. The approved retry pulled `pgvector/pgvector:0.8.7-pg18-bookworm` and ran setup and verification in one shell against the isolated `opspilot-vectors` project on loopback port 55433. [Database runbook](README.md#store-policy-vectors-in-local-postgresql)
+**2 December 2026.** The first attempt reached the dedicated Colima profile, but `--pull never` blocked startup because the pinned image was absent. Running subsequent commands separately lost the database and Python settings. The approved retry pulled `pgvector/pgvector:0.8.7-pg18-bookworm` and ran setup and verification in one shell against the isolated `opspilot-vectors` project on loopback port 55433. [Database runbook](docs/SETUP_GUIDE.md#pgvector-policy-search)
 
 - PostgreSQL 18.7 with pgvector 0.8.7 seeded **2,004** synthetic delivery rows and published **27** policy vectors. All **7 live tests** passed, covering scoped reads, denied database privileges, effective dates, repeatable seeding and publication, and citation parity. The full suite with cached embeddings and both database flags enabled passed **68 tests** with zero skips.
 - Live pgvector and cached in-process BGE returned identical findings and ordered top-five candidate lists across all **68 policy evaluation cases**. The development set returned **19/20** expected citations and **16/16** expected abstentions. The original regression returned **10/10** citations and **6/6** abstentions. The fresh holdout returned **9/10** citations and **6/6** abstentions, with the expected clause in the top five for **10/10** answerable cases. R04 and S09 remain retrieval misses in both modes. Every returned citation was correct.
 - Stopped the test database after verification and retained its dedicated volume for reruns.
+
+## Portfolio documentation verification
+
+**7 December 2026.** The documentation review used the implementation at `2f242d3`. The cached-model verifier passed 61 Python tests and skipped the seven opt-in live database tests. The lockfile check and frontend build passed. Both delivery paths passed 8/8. In each policy mode, 6/6 policy and 5/5 purchase workflow cases passed. The cached CPU retrieval results reproduced the development, original regression and fresh holdout counts above.
+
+On the same fresh 16-question holdout, the deterministic matcher returned 5/10 expected citations and correctly abstained on 6/6 negative cases. Cached semantic search returned 9/10 and abstained on 6/6 negatives. The expected clause ranked in the top five for 10/10 answerable questions. [Benchmark commands](docs/SETUP_GUIDE.md#policy-retrieval-benchmarks)
+
+The four README screenshots came from a running local Vite and FastAPI fixture session with a disposable SQLite journal. The purchase screen followed a submission by the East analyst, a decision under the East manager identity and a receipt from the local simulator. The live PostgreSQL, pgvector and Ollama measurements remain the dated release evidence above. [Workflow screenshots](README.md#four-workflows-in-the-running-app)
 
 ## Phase 0 commands for review
 
@@ -258,4 +267,4 @@ colima start opspilot-dev --vm-type vz --cpus 4 --memory 4 --runtime docker --ac
 docker --context colima-opspilot-dev version --format '{{.Server.Version}}'
 ```
 
-Run these commands in a normal macOS Terminal. See the [PostgreSQL setup](README.md#use-local-postgresql) for database initialization after the daemon answers. Update the milestone table and remaining approvals after every work session. Keep a dated log of selected decisions, evidence links, and any limits encountered.
+Run these commands in a normal macOS Terminal. See the [PostgreSQL setup](docs/SETUP_GUIDE.md#postgresql-delivery-reader) for database initialization after the daemon answers. Update the milestone table and remaining approvals after every work session. Keep a dated log of selected decisions, evidence links, and any limits encountered.

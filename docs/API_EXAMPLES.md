@@ -1,6 +1,6 @@
 # OpsPilot AI local API examples
 
-Start the fixture API using the [README](../README.md#run-on-your-mac), then run these commands from the project directory. Requests use the synthetic demo identities and a loopback connection. FastAPI also serves the [interactive OpenAPI reference](http://127.0.0.1:8000/docs).
+Start the fixture API using the [setup guide](SETUP_GUIDE.md#start-the-demo), then run these commands from the project directory. Requests use the synthetic demo identities and a loopback connection. FastAPI also serves the [interactive OpenAPI reference](http://127.0.0.1:8000/docs).
 
 ## Create and reopen a delivery investigation
 
